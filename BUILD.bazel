@@ -52,7 +52,7 @@ genrule(
 )
 
 # mgk_64_k61
-load("//kernel_device_modules-6.1:kernel/kleaf/mgk_64_k61.bzl",
+load(":kernel/kleaf/mgk_64_k61.bzl",
      "mgk_64_k61_defconfig",
      "mgk_64_k61_kleaf_modules",
      "mgk_64_k61_kleaf_eng_modules",
@@ -94,5 +94,6 @@ define_mgk(
     platform_device_user_modules = mgk_64_k61_platform_device_user_modules,
     symbol_list = mgk_kmi_symbol_list,
     dtb_files = ["mt6878.dtb"],
+    vendor = "volla"
 )
 
