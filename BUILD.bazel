@@ -75,6 +75,7 @@ load("//kernel_device_modules-6.1:kernel/kleaf/mgk_64_k61.bzl",
 define_mgk(
     name = "mgk_64_k61",
     defconfig = mgk_64_k61_defconfig,
+    defconfig_overlays = "ansuz.config lineage.config",
     kleaf_modules = mgk_64_k61_kleaf_modules,
     kleaf_eng_modules = mgk_64_k61_kleaf_eng_modules,
     kleaf_userdebug_modules = mgk_64_k61_kleaf_userdebug_modules,

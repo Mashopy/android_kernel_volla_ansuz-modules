@@ -5,10 +5,7 @@ load("//kernel_device_modules-6.1:kernel/kleaf/mgk_modules.bzl",
      "mgk_module_user_outs"
 )
 
-load("@mgk_info//:dict.bzl",
-    "DEFCONFIG_OVERLAYS",
-)
-
+DEFCONFIG_OVERLAYS = "ansuz.config lineage.config"
 mgk_64_k61_defconfig = "mgk_64_k61_defconfig"
 
 mgk_64_k61_kleaf_modules = [
