@@ -14,7 +14,6 @@ mgk_64_k61_kleaf_modules = [
     "//vendor/mediatek/kernel_modules/connectivity/bt/linux_v2_mt6653:btmtk_uart_unify_mt6653",
     "//vendor/mediatek/kernel_modules/connectivity/bt/mt66xx:btif",
     "//vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/wmt:wmt",
-    #"//vendor/mediatek/kernel_modules/connectivity/bt/mt76xx/sdio:btmtksdio",
     "//vendor/mediatek/kernel_modules/connectivity/common:wmt_drv",
     "//vendor/mediatek/kernel_modules/connectivity/connfem:connfem",
     "//vendor/mediatek/kernel_modules/connectivity/conninfra:conninfra",
@@ -44,27 +43,7 @@ mgk_64_k61_kleaf_modules = [
     "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_dppm:wlan_drv_gen4m_6989_6639_dppm",
     "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_offload:wlan_drv_gen4m_6989_6639_offload",
     "//vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/build/connac3x/6989_6639_mp2:wlan_drv_gen4m_6989_6639_mp2",
-    #"//vendor/mediatek/kernel_modules/cpufreq_cus:cpu_freq",
-    #"//vendor/mediatek/kernel_modules/cpufreq_int:cpu_hwtest",
-    #"//vendor/mediatek/kernel_modules/fpsgo_cus:fpsgo_cus",
-    #"//vendor/mediatek/kernel_modules/fpsgo_int:fpsgo_int",
     "//vendor/mediatek/kernel_modules/gpu:gpu",
-    "//vendor/mediatek/kernel_modules/hbt_driver_cus:hbt_cus",
-    "//vendor/mediatek/kernel_modules/hbt_driver:hbt_int",
-    "//vendor/mediatek/kernel_modules/met_drv_secure_v3:met_drv_secure_v3",
-    "//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_cus",
-    "//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_int",
-    "//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3",
-    #"//vendor/mediatek/kernel_modules/msync2_frd_cus/build:msync2_frd_cus",
-    #"//vendor/mediatek/kernel_modules/msync2_frd_int:msync2_frd_int",
-    #"//vendor/mediatek/kernel_modules/mtk_input/FT3518U:ft3518u",
-    #"//vendor/mediatek/kernel_modules/mtk_input/GT9886:gt9886",
-    #"//vendor/mediatek/kernel_modules/mtk_input/GT9916:gt9916",
-    #"//vendor/mediatek/kernel_modules/mtk_input/GOODIX_TS_V1315:goodix_ts_v1315",
-    #"//vendor/mediatek/kernel_modules/mtk_input/NT36672C:nt36672c",
-    #"//vendor/mediatek/kernel_modules/mtk_input/ST61Y:st61y",
-    #"//vendor/mediatek/kernel_modules/mtk_input/fingerprint/goodix/5.10:gf_spi",
-    #"//vendor/mediatek/kernel_modules/mtk_input/synaptics_tcm:synaptics_tcm",
     "//vendor/mediatek/kernel_modules/mtkcam/camsys:camsys",
     "//vendor/mediatek/kernel_modules/mtkcam/cam_cal/src_v4l2/custom:mtk_cam_cal",
     "//vendor/mediatek/kernel_modules/mtkcam/ccusys:ccusys",
@@ -76,18 +55,12 @@ mgk_64_k61_kleaf_modules = [
     "//vendor/mediatek/kernel_modules/mtkcam/mtk-dpe:mtk-dpe",
     "//vendor/mediatek/kernel_modules/mtkcam/sched:c2ps",
     "//vendor/mediatek/kernel_modules/mtkcam/scpsys/mtk-aov:mtk_aov",
-    "//vendor/mediatek/kernel_modules/sched_cus:sched_cus",
-    #"//vendor/mediatek/kernel_modules/sched_int:sched_int",
 ]
 
 mgk_64_k61_kleaf_eng_modules = [
-    "//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase",
-    "//vendor/mediatek/tests/ktf/kernel:ktf",
 ]
 
 mgk_64_k61_kleaf_userdebug_modules = [
-    "//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase",
-    "//vendor/mediatek/tests/ktf/kernel:ktf",
 ]
 
 mgk_64_k61_kleaf_user_modules = [
@@ -908,24 +881,6 @@ def get_overlay_modules_list():
         mgk_64_k61_device_modules.append("drivers/leds/trigger/ledtrig-backlight-drm.ko")
 
     if "fpga.config" in DEFCONFIG_OVERLAYS:
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/fpsgo_cus:fpsgo_cus")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/fpsgo_int:fpsgo_int")
-
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_secure_v3:met_drv_secure_v3")
-        mgk_64_k61_kleaf_modules.append("//vendor/mediatek/kernel_modules/met_drv_secure_v3:met_drv_secure_v3_default")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_cus")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_v3/met_api:met_api_v3_int")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3")
-        mgk_64_k61_kleaf_modules.append("//vendor/mediatek/kernel_modules/met_drv_v3:met_drv_v3_default")
-
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/msync2_frd_cus/build:msync2_frd_cus")
-        mgk_64_k61_kleaf_modules.remove("//vendor/mediatek/kernel_modules/msync2_frd_int:msync2_frd_int")
-
-        mgk_64_k61_kleaf_eng_modules.remove("//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase")
-        mgk_64_k61_kleaf_eng_modules.append("//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase_fpga")
-        mgk_64_k61_kleaf_userdebug_modules.remove("//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase")
-        mgk_64_k61_kleaf_userdebug_modules.append("//vendor/mediatek/tests/kernel/ktf_testcase:ktf_testcase_fpga")
-
         mgk_64_k61_device_modules.remove("drivers/misc/mediatek/performance/fpsgo_v3/mtk_fpsgo.ko")
         mgk_64_k61_device_modules.remove("drivers/misc/mediatek/performance/frs/frs.ko")
         mgk_64_k61_device_modules.remove("drivers/misc/mediatek/performance/mtk_game.ko")
